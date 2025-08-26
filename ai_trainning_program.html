@@ -1,0 +1,1508 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Formation IA pour le Ministère des Finances : Résumé et Points Clés</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #1e3a5f;
+            --secondary: #2d5a87;
+            --accent: #4a90b8;
+            --neutral: #f8fafc;
+            --muted: #64748b;
+            --border: #e2e8f0;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: #334155;
+        }
+        
+        .serif {
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 50%, var(--accent) 100%);
+        }
+        
+        .toc-fixed {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 280px;
+            height: 100vh;
+            background: white;
+            border-right: 1px solid var(--border);
+            overflow-y: auto;
+            z-index: 40;
+            padding: 2rem 1.5rem;
+        }
+        
+        .main-content {
+            margin-left: 280px;
+            min-height: 100vh;
+        }
+        
+        .toc-link {
+            display: block;
+            padding: 0.5rem 0;
+            color: var(--muted);
+            text-decoration: none;
+            border-left: 2px solid transparent;
+            padding-left: 1rem;
+            transition: all 0.2s ease;
+        }
+        
+        .toc-link:hover, .toc-link.active {
+            color: var(--primary);
+            border-left-color: var(--accent);
+            background: rgba(74, 144, 184, 0.05);
+        }
+        
+        .toc-link.sub {
+            font-size: 0.875rem;
+            padding-left: 2rem;
+            margin-left: 0.5rem;
+        }
+        
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(74, 144, 184, 0.1) 0%, rgba(45, 90, 135, 0.05) 100%);
+            border-left: 4px solid var(--accent);
+        }
+        
+        .chart-container {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            border: 1px solid var(--border);
+        }
+        
+        .citation {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1px dotted var(--accent);
+        }
+        
+        .citation:hover {
+            background: rgba(74, 144, 184, 0.1);
+            border-bottom: 1px solid var(--accent);
+        }
+        
+        @media (max-width: 1024px) {
+            .toc-fixed {
+                transform: translateX(-100%);
+                transition: transform 0.3s ease;
+            }
+            
+            .toc-fixed.open {
+                transform: translateX(0);
+            }
+            
+            .main-content {
+                margin-left: 0;
+            }
+        }
+        
+        .bento-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            grid-template-rows: auto auto;
+            gap: 1.5rem;
+            height: 400px;
+        }
+        
+        .bento-item {
+            border-radius: 16px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .bento-main {
+            grid-row: 1 / -1;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 3rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .bento-side-1 {
+            background: white;
+            border: 1px solid var(--border);
+            padding: 2rem;
+        }
+        
+        .bento-side-2 {
+            background: linear-gradient(135deg, var(--accent) 0%, #3a7ca5 100%);
+            color: white;
+            padding: 2rem;
+        }
+        
+        .hero-title {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            line-height: 1.1;
+            font-style: italic;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .section-header {
+            border-bottom: 3px solid var(--accent);
+            padding-bottom: 1rem;
+            margin-bottom: 2rem;
+        }
+        
+        .comparison-table {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        
+        .comparison-table th {
+            background: var(--primary);
+            color: white;
+            padding: 1rem;
+            font-weight: 600;
+        }
+        
+        .comparison-table td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border);
+            vertical-align: top;
+        }
+        
+        .comparison-table tr:nth-child(even) {
+            background: rgba(248, 250, 252, 0.5);
+        }
+        
+        .mobile-menu-btn {
+            display: none;
+            position: fixed;
+            top: 1rem;
+            left: 1rem;
+            z-index: 50;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 0.75rem;
+            cursor: pointer;
+        }
+        
+        @media (max-width: 1024px) {
+            .mobile-menu-btn {
+                display: block;
+            }
+            
+            .bento-grid {
+                grid-template-columns: 1fr;
+                grid-template-rows: auto auto auto;
+                height: auto;
+            }
+            
+            .bento-main {
+                grid-row: auto;
+            }
+        }
+    </style>
+  </head>
+
+  <body class="bg-gray-50">
+    <!-- Mobile Menu Toggle -->
+    <button class="mobile-menu-btn" onclick="toggleTOC()">
+      <i class="fas fa-bars"></i>
+    </button>
+
+    <!-- Table of Contents -->
+    <nav class="toc-fixed">
+      <div class="mb-8">
+        <h3 class="serif text-lg font-semibold text-gray-800 mb-4">Table des matières</h3>
+      </div>
+
+      <div class="space-y-1">
+        <a href="#introduction" class="toc-link">Introduction</a>
+        <a href="#jour1" class="toc-link">Jour 1 : Généralités sur l'IA</a>
+        <a href="#jour1-definitions" class="toc-link sub">Définitions et concepts clés</a>
+        <a href="#jour1-historique" class="toc-link sub">Historique et évolution</a>
+        <a href="#jour1-applications" class="toc-link sub">Domaines d'application</a>
+        <a href="#jour1-ml" class="toc-link sub">Concepts de Machine Learning</a>
+        <a href="#jour1-recap" class="toc-link sub">Points clés du jour 1</a>
+
+        <a href="#jour2" class="toc-link">Jour 2 : IA Génératives</a>
+        <a href="#jour2-intro" class="toc-link sub">Introduction à l'IA générative</a>
+        <a href="#jour2-modeles" class="toc-link sub">Modèles populaires</a>
+        <a href="#jour2-applications" class="toc-link sub">Applications pratiques</a>
+        <a href="#jour2-recap" class="toc-link sub">Points clés du jour 2</a>
+
+        <a href="#jour3" class="toc-link">Jour 3 : Maîtriser DeepSeek</a>
+        <a href="#jour3-capacites" class="toc-link sub">Capacités de DeepSeek</a>
+        <a href="#jour3-interface" class="toc-link sub">Interface et prompts</a>
+        <a href="#jour3-techniques" class="toc-link sub">Techniques avancées</a>
+        <a href="#jour3-recap" class="toc-link sub">Points clés du jour 3</a>
+
+        <a href="#jour4" class="toc-link">Jour 4 : Utilisation Locale</a>
+        <a href="#jour4-avantages" class="toc-link sub">Avantages de l'utilisation locale</a>
+        <a href="#jour4-outils" class="toc-link sub">Outils pour l'exécution locale</a>
+        <a href="#jour4-applications" class="toc-link sub">Applications pratiques</a>
+        <a href="#jour4-recap" class="toc-link sub">Points clés du jour 4</a>
+
+        <a href="#jour5" class="toc-link">Jour 5 : Autres IA Populaires</a>
+        <a href="#jour5-ecosysteme" class="toc-link sub">Écosystème de l'IA</a>
+        <a href="#jour5-outils" class="toc-link sub">Présentation d'autres outils</a>
+        <a href="#jour5-applications" class="toc-link sub">Applications financières</a>
+        <a href="#jour5-recap" class="toc-link sub">Points clés du jour 5</a>
+
+        <a href="#conclusion" class="toc-link">Conclusion</a>
+      </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Hero Section with Bento Grid -->
+      <section class="px-8 py-12">
+        <div class="max-w-7xl mx-auto">
+          <div class="bento-grid">
+            <!-- Main Hero Content -->
+            <div class="bento-item bento-main">
+              <div class="mb-6">
+                <span class="inline-block px-4 py-2 bg-white/20 backdrop-blur-sm rounded-full text-sm font-medium mb-4">
+                  Formation IA - Ministère des Finances
+                </span>
+              </div>
+              <h1 class="hero-title serif mb-6">
+                Maîtriser l'Intelligence Artificielle
+              </h1>
+              <p class="text-xl opacity-90 mb-8 max-w-2xl">
+                Formation complète sur les concepts fondamentaux de l'IA, ses applications pratiques et les outils essentiels pour le secteur financier.
+              </p>
+              <div class="flex items-center gap-4 text-sm opacity-80">
+                <span><i class="fas fa-clock mr-2"></i>5 jours intensifs</span>
+                <span><i class="fas fa-users mr-2"></i>Agents des Finances</span>
+                <span><i class="fas fa-chart-line mr-2"></i>Applications pratiques</span>
+              </div>
+            </div>
+
+            <!-- Side Panel 1 -->
+            <div class="bento-item bento-side-1">
+              <div class="flex items-center mb-4">
+                <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mr-4">
+                  <i class="fas fa-brain text-blue-600 text-xl"></i>
+                </div>
+                <div>
+                  <h3 class="font-semibold text-gray-800">Apprentissage Automatique</h3>
+                  <p class="text-sm text-gray-600">Concepts fondamentaux</p>
+                </div>
+              </div>
+              <div class="space-y-3 text-sm">
+                <div class="flex items-center">
+                  <div class="w-2 h-2 bg-green-400 rounded-full mr-3"></div>
+                  <span>Apprentissage supervisé vs non supervisé</span>
+                </div>
+                <div class="flex items-center">
+                  <div class="w-2 h-2 bg-blue-400 rounded-full mr-3"></div>
+                  <span>Prétraitement des données</span>
+                </div>
+                <div class="flex items-center">
+                  <div class="w-2 h-2 bg-purple-400 rounded-full mr-3"></div>
+                  <span>Algorithmes classiques</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Side Panel 2 -->
+            <div class="bento-item bento-side-2">
+              <div class="flex items-center mb-4">
+                <div class="w-12 h-12 bg-white/20 backdrop-blur-sm rounded-lg flex items-center justify-center mr-4">
+                  <i class="fas fa-robot text-white text-xl"></i>
+                </div>
+                <div>
+                  <h3 class="font-semibold text-white">IA Génératives</h3>
+                  <p class="text-sm opacity-90">Outils et applications</p>
+                </div>
+              </div>
+              <div class="space-y-3 text-sm opacity-90">
+                <div class="flex items-center">
+                  <div class="w-2 h-2 bg-white/60 rounded-full mr-3"></div>
+                  <span>DeepSeek, GPT, Claude, Llama</span>
+                </div>
+                <div class="flex items-center">
+                  <div class="w-2 h-2 bg-white/60 rounded-full mr-3"></div>
+                  <span>Applications financières</span>
+                </div>
+                <div class="flex items-center">
+                  <div class="w-2 h-2 bg-white/60 rounded-full mr-3"></div>
+                  <span>Sécurité et confidentialité</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Introduction -->
+      <section id="introduction" class="px-8 py-12 bg-white">
+        <div class="max-w-4xl mx-auto">
+          <div class="highlight-box rounded-xl p-8 mb-12">
+            <h2 class="serif text-2xl font-semibold text-gray-800 mb-4">
+              <i class="fas fa-info-circle text-blue-600 mr-3"></i>
+              Introduction
+            </h2>
+            <p class="text-lg text-gray-700 leading-relaxed">
+              Cette formation a permis d'explorer l'écosystème de l'intelligence artificielle, de ses concepts fondamentaux à ses applications pratiques dans le secteur financier. Les participants ont appris à distinguer les différents types d'IA, à comprendre les principes de l'apprentissage automatique et à maîtriser des outils spécifiques comme DeepSeek. Une attention particulière a été portée sur l'utilisation locale des IA génératives pour garantir la confidentialité des données, ainsi que sur l'exploration d'autres plateformes populaires. L'objectif était de fournir une compréhension holistique et pratique de l'IA, permettant aux agents du Ministère des Finances d'intégrer ces technologies de manière efficace et sécurisée dans leurs flux de travail quotidiens.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Jour 1 -->
+      <section id="jour1" class="px-8 py-12">
+        <div class="max-w-6xl mx-auto">
+          <div class="section-header">
+            <h2 class="serif text-3xl font-bold text-gray-800">
+              Jour 1 : Généralités sur l'IA et Concepts de l'Apprentissage Automatique
+            </h2>
+            <p class="text-xl text-gray-600 mt-2">Fondamentaux de l'intelligence artificielle et du machine learning</p>
+          </div>
+
+          <!-- 1.1 Introduction à l'IA -->
+          <div id="jour1-definitions" class="mb-12">
+            <h3 class="serif text-2xl font-semibold text-gray-800 mb-6">Introduction à l'Intelligence Artificielle (IA)</h3>
+
+            <div class="grid md:grid-cols-2 gap-8 mb-8">
+              <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-200">
+                <h4 class="text-lg font-semibold text-gray-800 mb-4">
+                  <i class="fas fa-cogs text-blue-600 mr-2"></i>
+                  Définition et Concepts Fondamentaux
+                </h4>
+                <p class="text-gray-700 mb-4">
+                  L'intelligence artificielle (IA) est un vaste domaine de l'informatique qui ambitionne de concevoir et de développer des machines capables de simuler, et dans certains cas reproduire, des capacités cognitives humaines telles que l'apprentissage, le raisonnement, la perception et l'interaction avec l'environnement.
+                </p>
+                <div class="space-y-2 text-sm">
+                  <div class="flex items-start">
+                    <div class="w-2 h-2 bg-blue-400 rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                    <span><strong>Apprentissage automatique (ML)</strong> : Permet aux systèmes d'apprendre à partir de données</span>
+                  </div>
+                  <div class="flex items-start">
+                    <div class="w-2 h-2 bg-green-400 rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                    <span><strong>Apprentissage profond (Deep Learning)</strong> : Utilise des réseaux de neurones complexes</span>
+                  </div>
+                  <div class="flex items-start">
+                    <div class="w-2 h-2 bg-purple-400 rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                    <span><strong>Traitement du langage naturel (NLP)</strong> : Compréhension et génération de langage humain</span>
+                  </div>
+                  <div class="flex items-start">
+                    <div class="w-2 h-2 bg-orange-400 rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                    <span><strong>Vision par ordinateur</strong> : Analyse et compréhension d'images et vidéos</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-200">
+                <h4 class="text-lg font-semibold text-gray-800 mb-4">
+                  <i class="fas fa-balance-scale text-green-600 mr-2"></i>
+                  IA Faible vs IA Forte
+                </h4>
+                <div class="space-y-4">
+                  <div class="p-4 bg-blue-50 rounded-lg">
+                    <h5 class="font-semibold text-blue-800 mb-2">IA Faible (Étroite)</h5>
+                    <p class="text-sm text-gray-700">Conçue pour une tâche spécifique. Exemple : Chatbot bancaire qui répond aux questions fréquentes des clients.</p>
+                  </div>
+                  <div class="p-4 bg-purple-50 rounded-lg">
+                    <h5 class="font-semibold text-purple-800 mb-2">IA Forte (Générale)</h5>
+                    <p class="text-sm text-gray-700">Forme théorique d'IA avec intelligence comparable à l'humain. Exemple : Système autonome de gestion de portefeuille d'investissement.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 1.2 Historique et évolution -->
+          <div id="jour1-historique" class="mb-12">
+            <h3 class="serif text-2xl font-semibold text-gray-800 mb-6">Historique et Évolution de l'IA</h3>
+
+            <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-200 mb-6">
+              <p class="text-gray-700 mb-4">
+                L'histoire de l'intelligence artificielle remonte aux années 1950, avec les travaux pionniers de chercheurs comme Alan Turing et John McCarthy. L'évolution de l'IA a été marquée par plusieurs vagues de développement :
+              </p>
+
+              <div class="grid md:grid-cols-3 gap-4 mt-6">
+                <div class="text-center p-4 bg-blue-50 rounded-lg">
+                  <div class="text-2xl font-bold text-blue-800 mb-2">1950-1980</div>
+                  <h5 class="font-semibold text-blue-800 mb-2">Systèmes Experts</h5>
+                  <p class="text-sm text-gray-700">Règles logiques codées à la main pour résoudre des problèmes dans des domaines restreints</p>
+                </div>
+                <div class="text-center p-4 bg-green-50 rounded-lg">
+                  <div class="text-2xl font-bold text-green-800 mb-2">1980-2010</div>
+                  <h5 class="font-semibold text-green-800 mb-2">Apprentissage Automatique</h5>
+                  <p class="text-sm text-gray-700">Systèmes capables d'apprendre à partir de données et de s'améliorer avec l'expérience</p>
+                </div>
+                <div class="text-center p-4 bg-purple-50 rounded-lg">
+                  <div class="text-2xl font-bold text-purple-800 mb-2">2010-Aujourd'hui</div>
+                  <h5 class="font-semibold text-purple-800 mb-2">Apprentissage Profond</h5>
+                  <p class="text-sm text-gray-700">Révolution avec les réseaux de neurones et l'explosion des données massives</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 1.3 Domaines d'application -->
+          <div id="jour1-applications" class="mb-12">
+            <h3 class="serif text-2xl font-semibold text-gray-800 mb-6">Domaines d'Application dans le Secteur Financier</h3>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+              <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-200 text-center">
+                <div class="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <i class="fas fa-shield-alt text-red-600 text-2xl"></i>
+                </div>
+                <h4 class="font-semibold text-gray-800 mb-2">Détection de Fraudes</h4>
+                <p class="text-sm text-gray-600">Analyse en temps réel des transactions pour identifier les schémas frauduleux</p>
+              </div>
+
+              <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-200 text-center">
+                <div class="w-16 h-16 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <i class="fas fa-chart-line text-blue-600 text-2xl"></i>
+                </div>
+                <h4 class="font-semibold text-gray-800 mb-2">Trading Algorithmique</h4>
+                <p class="text-sm text-gray-600">Analyse des marchés et exécution de transactions à haute fréquence</p>
+              </div>
+
+              <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-200 text-center">
+                <div class="w-16 h-16 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <i class="fas fa-credit-card text-green-600 text-2xl"></i>
+                </div>
+                <h4 class="font-semibold text-gray-800 mb-2">Notation de Crédit</h4>
+                <p class="text-sm text-gray-600">Évaluation de la solvabilité des emprunteurs avec précision accrue</p>
+              </div>
+
+              <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-200 text-center">
+                <div class="w-16 h-16 bg-purple-100 rounded-full flex items-center justify-center mx-auto mb-4">
+                  <i class="fas fa-robot text-purple-600 text-2xl"></i>
+                </div>
+                <h4 class="font-semibold text-gray-800 mb-2">Conseillers-Robots</h4>
+                <p class="text-sm text-gray-600">Services de gestion de patrimoine automatisés et personnalisés</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- 1.4 Concepts de Machine Learning -->
+          <div id="jour1-ml" class="mb-12">
+            <h3 class="serif text-2xl font-semibold text-gray-800 mb-6">Concepts de l'Apprentissage Automatique (ML)</h3>
+
+            <div class="grid md:grid-cols-2 gap-8">
+              <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-200">
+                <h4 class="text-lg font-semibold text-gray-800 mb-4">
+                  <i class="fas fa-graduation-cap text-blue-600 mr-2"></i>
+                  Apprentissage Supervisé
+                </h4>
+                <p class="text-gray-700 mb-4">Utilise des données étiquetées pour entraîner les modèles. Le but est d'apprendre à mapper les entrées aux sorties correctes.</p>
+
+                <div class="space-y-3">
+                  <div class="p-3 bg-blue-50 rounded-lg">
+                    <h5 class="font-semibold text-blue-800 text-sm mb-1">Classification</h5>
+                    <p class="text-xs text-gray-700">Prédire une catégorie (ex: fraude/non-fraude)</p>
+                  </div>
+                  <div class="p-3 bg-green-50 rounded-lg">
+                    <h5 class="font-semibold text-green-800 text-sm mb-1">Régression</h5>
+                    <p class="text-xs text-gray-700">Prédire une valeur continue (ex: prix d'une action)</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-200">
+                <h4 class="text-lg font-semibold text-gray-800 mb-4">
+                  <i class="fas fa-search text-purple-600 mr-2"></i>
+                  Apprentissage Non Supervisé
+                </h4>
+                <p class="text-gray-700 mb-4">Travaille avec des données non étiquetées pour découvrir des structures, des modèles ou des relations cachées.</p>
+
+                <div class="space-y-3">
+                  <div class="p-3 bg-purple-50 rounded-lg">
+                    <h5 class="font-semibold text-purple-800 text-sm mb-1">Clustering</h5>
+                    <p class="text-xs text-gray-700">Regrouper des points de données similaires (ex: segmentation clientèle)</p>
+                  </div>
+                  <div class="p-3 bg-orange-50 rounded-lg">
+                    <h5 class="font-semibold text-orange-800 text-sm mb-1">Réduction de Dimensionnalité</h5>
+                    <p class="text-xs text-gray-700">Simplifier les données tout en conservant l'information essentielle</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Points clés jour 1 -->
+          <div id="jour1-recap" class="highlight-box rounded-xl p-8">
+            <h3 class="serif text-xl font-semibold text-gray-800 mb-6">
+              <i class="fas fa-key text-blue-600 mr-3"></i>
+              Points clés à retenir du Jour 1
+            </h3>
+            <div class="grid md:grid-cols-2 gap-6">
+              <div class="space-y-3">
+                <div class="flex items-start">
+                  <div class="w-2 h-2 bg-blue-400 rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                  <span class="text-gray-700">L'IA est un domaine vaste qui vise à créer des machines intelligentes, avec des concepts clés comme l'apprentissage automatique, l'apprentissage profond et le traitement du langage naturel.</span>
+                </div>
+                <div class="flex items-start">
+                  <div class="w-2 h-2 bg-green-400 rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                  <span class="text-gray-700">L'IA faible (étroite) est conçue pour des tâches spécifiques (ex. : chatbot bancaire), tandis que l'IA forte (générale) est une forme théorique d'IA avec une intelligence comparable à celle de l'homme.</span>
+                </div>
+                <div class="flex items-start">
+                  <div class="w-2 h-2 bg-purple-400 rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                  <span class="text-gray-700">L'évolution de l'IA a été marquée par des avancées dans les algorithmes, la puissance de calcul et les données, passant des systèmes experts aux modèles d'apprentissage profond modernes.</span>
+                </div>
+              </div>
+              <div class="space-y-3">
+                <div class="flex items-start">
+                  <div class="w-2 h-2 bg-orange-400 rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                  <span class="text-gray-700">L'IA transforme le secteur financier à travers des applications comme la détection de fraudes, le trading algorithmique, la notation de crédit et les conseillers-robots.</span>
+                </div>
+                <div class="flex items-start">
+                  <div class="w-2 h-2 bg-red-400 rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                  <span class="text-gray-700">L'apprentissage automatique (ML) permet aux systèmes d'apprendre à partir de données. Il existe deux grands types : apprentissage supervisé (données étiquetées) et non supervisé (données non étiquetées).</span>
+                </div>
+                <div class="flex items-start">
+                  <div class="w-2 h-2 bg-indigo-400 rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                  <span class="text-gray-700">La qualité des données est primordiale. Le prétraitement (nettoyage, transformation, feature engineering) est une étape cruciale pour garantir la performance des modèles d'IA.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Jour 2 -->
+      <section id="jour2" class="px-8 py-12 bg-white">
+        <div class="max-w-6xl mx-auto">
+          <div class="section-header">
+            <h2 class="serif text-3xl font-bold text-gray-800">
+              Jour 2 : Usage des IA Génératives au sein du Ministère des Finances
+            </h2>
+            <p class="text-xl text-gray-600 mt-2">Découverte des modèles génératifs et leurs applications financières</p>
+          </div>
+
+          <!-- 2.1 Introduction à l'IA générative -->
+          <div id="jour2-intro" class="mb-12">
+            <h3 class="serif text-2xl font-semibold text-gray-800 mb-6">Introduction à l'IA Générative</h3>
+
+            <div class="bg-gradient-to-r from-blue-50 to-purple-50 rounded-xl p-8 mb-8">
+              <p class="text-lg text-gray-700 mb-6">
+                L'intelligence artificielle générative est une branche de l'IA qui se concentre sur la <strong>création de contenus nouveaux et originaux</strong>, tels que du texte, des images, de la musique, du code ou des vidéos. Contrairement aux systèmes d'IA traditionnels qui analysent des données existantes, les modèles d'IA générative produisent des résultats créatifs qui n'existent pas auparavant.
+              </p>
+
+              <div class="grid md:grid-cols-2 gap-6">
+                <div class="bg-white rounded-lg p-6 shadow-sm">
+                  <h4 class="font-semibold text-gray-800 mb-3">
+                    <i class="fas fa-cogs text-blue-600 mr-2"></i>
+                    Fonctionnement
+                  </h4>
+                  <p class="text-gray-700 text-sm">
+                    Repose sur des architectures de réseaux de neurones avancées, notamment les <strong>Réseaux Antagonistes Génératifs (GAN)</strong> et les <strong>Transformeurs</strong>, entraînés sur des ensembles de données massifs.
+                  </p>
+                </div>
+                <div class="bg-white rounded-lg p-6 shadow-sm">
+                  <h4 class="font-semibold text-gray-800 mb-3">
+                    <i class="fas fa-chart-line text-green-600 mr-2"></i>
+                    Applications Financières
+                  </h4>
+                  <p class="text-gray-700 text-sm">
+                    Génération de rapports financiers personnalisés, création de simulations de marché réalistes, test de nouvelles stratégies de trading.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 2.2 Modèles populaires -->
+          <div id="jour2-modeles" class="mb-12">
+            <h3 class="serif text-2xl font-semibold text-gray-800 mb-6">Modèles d'IA Générative Populaires</h3>
+
+            <div class="comparison-table">
+              <table class="w-full">
+                <thead>
+                  <tr>
+                    <th class="text-left">Modèle</th>
+                    <th class="text-left">Développeur</th>
+                    <th class="text-left">Points Forts</th>
+                    <th class="text-left">Cas d'Usage Financier</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="font-semibold">GPT (ChatGPT)</td>
+                    <td>OpenAI</td>
+                    <td>Génération de texte créatif, large écosystème</td>
+                    <td>Rédaction de rapports, chatbots client, analyse de sentiment</td>
+                  </tr>
+                  <tr>
+                    <td class="font-semibold">Claude</td>
+                    <td>Anthropic</td>
+                    <td>Sécurité, éthique, réponses honnêtes</td>
+                    <td>Chatbots de service client sécurisés, analyse de documents sensibles</td>
+                  </tr>
+                  <tr>
+                    <td class="font-semibold">Llama</td>
+                    <td>Meta AI</td>
+                    <td>Open-source, accessibilité</td>
+                    <td>Recherche, prototypage de solutions personnalisées</td>
+                  </tr>
+                  <tr>
+                    <td class="font-semibold">DeepSeek</td>
+                    <td>DeepSeek AI</td>
+                    <td>Raisonnement avancé, codage, optimisation français</td>
+                    <td>Analyse de données complexes, modélisation, bots de trading</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- 2.3 Applications pratiques -->
+          <div id="jour2-applications" class="mb-12">
+            <h3 class="serif text-2xl font-semibold text-gray-800 mb-6">Applications Pratiques dans le Secteur Financier</h3>
+
+            <div class="grid md:grid-cols-3 gap-6">
+              <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-200">
+                <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
+                  <i class="fas fa-file-alt text-blue-600 text-xl"></i>
+                </div>
+                <h4 class="font-semibold text-gray-800 mb-3">Génération de Texte</h4>
+                <ul class="text-sm text-gray-600 space-y-1">
+                  <li>• Rapports financiers automatisés</li>
+                  <li>• Résumés d'analyses de marché</li>
+                  <li>• Documents de conformité</li>
+                  <li>• Réponses personnalisées aux e-mails</li>
+                </ul>
+              </div>
+
+              <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-200">
+                <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mb-4">
+                  <i class="fas fa-images text-green-600 text-xl"></i>
+                </div>
+                <h4 class="font-semibold text-gray-800 mb-3">Génération d'Images et Vidéos</h4>
+                <ul class="text-sm text-gray-600 space-y-1">
+                  <li>• Visualisations de données personnalisées</li>
+                  <li>• Graphiques pour présentations</li>
+                  <li>• Vidéos explicatives de produits</li>
+                  <li>• Supports de formation pour employés</li>
+                </ul>
+              </div>
+
+              <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-200">
+                <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mb-4">
+                  <i class="fas fa-presentation text-purple-600 text-xl"></i>
+                </div>
+                <h4 class="font-semibold text-gray-800 mb-3">Présentations Personnalisées</h4>
+                <ul class="text-sm text-gray-600 space-y-1">
+                  <li>• Présentations client sur mesure</li>
+                  <li>• Analyses de marché adaptées</li>
+                  <li>• Stratégies de portefeuille personnalisées</li>
+                  <li>• Rapports d'investissement automatisés</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- Points clés jour 2 -->
+          <div id="jour2-recap" class="highlight-box rounded-xl p-8">
+            <h3 class="serif text-xl font-semibold text-gray-800 mb-6">
+              <i class="fas fa-key text-blue-600 mr-3"></i>
+              Points clés à retenir du Jour 2
+            </h3>
+            <div class="grid md:grid-cols-2 gap-6">
+              <div class="space-y-3">
+                <div class="flex items-start">
+                  <div class="w-2 h-2 bg-blue-400 rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                  <span class="text-gray-700">L'IA générative se concentre sur la création de contenu (texte, images, vidéos) plutôt que sur l'analyse de données existantes.</span>
+                </div>
+                <div class="flex items-start">
+                  <div class="w-2 h-2 bg-green-400 rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                  <span class="text-gray-700">Son fonctionnement repose sur des modèles comme les GAN et les Transformers, entraînés sur d'énormes ensembles de données.</span>
+                </div>
+                <div class="flex items-start">
+                  <div class="w-2 h-2 bg-purple-400 rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                  <span class="text-gray-700">Dans la finance, elle permet d'automatiser la rédaction de rapports, de créer des visualisations de données et de personnaliser les communications clients.</span>
+                </div>
+              </div>
+              <div class="space-y-3">
+                <div class="flex items-start">
+                  <div class="w-2 h-2 bg-orange-400 rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                  <span class="text-gray-700">Les modèles populaires incluent GPT (OpenAI), Claude (Anthropic), Llama (Meta) et DeepSeek, chacun avec ses propres forces et cas d'usage.</span>
+                </div>
+                <div class="flex items-start">
+                  <div class="w-2 h-2 bg-red-400 rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                  <span class="text-gray-700">Les applications pratiques sont nombreuses : génération de texte pour les rapports et e-mails, création d'images et de vidéos pour les supports marketing, et création de présentations personnalisées pour les clients.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Jour 3 -->
+      <section id="jour3" class="px-8 py-12">
+        <div class="max-w-6xl mx-auto">
+          <div class="section-header">
+            <h2 class="serif text-3xl font-bold text-gray-800">
+              Jour 3 : Maîtriser DeepSeek
+            </h2>
+            <p class="text-xl text-gray-600 mt-2">Découverte approfondie des capacités avancées de DeepSeek</p>
+          </div>
+
+          <!-- 3.1 Présentation des capacités -->
+          <div id="jour3-capacites" class="mb-12">
+            <h3 class="serif text-2xl font-semibold text-gray-800 mb-6">Présentation des Capacités de DeepSeek</h3>
+
+            <div class="comparison-table mb-8">
+              <table class="w-full">
+                <thead>
+                  <tr>
+                    <th class="text-left">Caractéristique</th>
+                    <th class="text-left">DeepSeek</th>
+                    <th class="text-left">ChatGPT</th>
+                    <th class="text-left">Claude</th>
+                    <th class="text-left">Llama</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="font-semibold">Modèle</td>
+                    <td>Open-source (MIT License)</td>
+                    <td>Propriétaire</td>
+                    <td>Propriétaire</td>
+                    <td>Open-source</td>
+                  </tr>
+                  <tr>
+                    <td class="font-semibold">Coût</td>
+                    <td>Gratuit pour l'utilisation web, API peu coûteuse</td>
+                    <td>Gratuit (version limitée), abonnement à 20$/mois</td>
+                    <td>Accès via API, coût basé sur l'utilisation</td>
+                    <td>Open-source, gratuit</td>
+                  </tr>
+                  <tr>
+                    <td class="font-semibold">Points Forts</td>
+                    <td>Raisonnement avancé, codage, calculs mathématiques, optimisation pour le français</td>
+                    <td>Génération de texte créatif, intégrations multimodales, large écosystème</td>
+                    <td>Sécurité, éthique, réponses honnêtes et inoffensives</td>
+                    <td>Accessibilité, popularité auprès des chercheurs et développeurs</td>
+                  </tr>
+                  <tr>
+                    <td class="font-semibold">Contrôle des Données</td>
+                    <td>Déploiement local possible pour un contrôle total</td>
+                    <td>Données hébergées sur des serveurs d'OpenAI (USA)</td>
+                    <td>Données hébergées sur des serveurs d'Anthropic</td>
+                    <td>Déploiement local possible</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+              <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-200">
+                <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
+                  <i class="fas fa-brain text-blue-600 text-xl"></i>
+                </div>
+                <h4 class="font-semibold text-gray-800 mb-3">Raisonnement Avancé (DeepThink)</h4>
+                <p class="text-sm text-gray-600 mb-3">Décompose les problèmes complexes en sous-tâches pour fournir des solutions structurées et approfondies.</p>
+                <div class="text-xs text-blue-600 font-medium">Atout majeur pour l'analyse financière</div>
+              </div>
+
+              <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-200">
+                <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mb-4">
+                  <i class="fas fa-search text-green-600 text-xl"></i>
+                </div>
+                <h4 class="font-semibold text-gray-800 mb-3">Recherche Web</h4>
+                <p class="text-sm text-gray-600 mb-3">Accès à des informations en temps réel pour fournir des réponses basées sur des données actualisées.</p>
+                <div class="text-xs text-green-600 font-medium">Crucial pour les marchés financiers</div>
+              </div>
+
+              <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-200">
+                <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mb-4">
+                  <i class="fas fa-code text-purple-600 text-xl"></i>
+                </div>
+                <h4 class="font-semibold text-gray-800 mb-3">Capacités de Codage</h4>
+                <p class="text-sm text-gray-600 mb-3">Optimisé pour les tâches de programmation et le développement de bots de trading.</p>
+                <div class="text-xs text-purple-600 font-medium">Idéal pour l'automatisation financière</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3.2 Interface et prompts -->
+          <div id="jour3-interface" class="mb-12">
+            <h3 class="serif text-2xl font-semibold text-gray-800 mb-6">Interface et Techniques de Prompting</h3>
+
+            <div class="grid md:grid-cols-2 gap-8">
+              <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-200">
+                <h4 class="text-lg font-semibold text-gray-800 mb-4">
+                  <i class="fas fa-desktop text-blue-600 mr-2"></i>
+                  Interface Web Intuitive
+                </h4>
+                <p class="text-gray-700 mb-4">L'interface de DeepSeek est conçue pour être simple et fonctionnelle, avec des paramètres ajustables pour personnaliser les réponses.</p>
+
+                <div class="space-y-3">
+                  <div class="flex items-center p-3 bg-blue-50 rounded-lg">
+                    <i class="fas fa-sliders-h text-blue-600 mr-3"></i>
+                    <div>
+                      <div class="font-semibold text-blue-800 text-sm">Paramètres Ajustables</div>
+                      <div class="text-xs text-gray-600">Longueur, créativité, nombre de réponses</div>
+                    </div>
+                  </div>
+                  <div class="flex items-center p-3 bg-green-50 rounded-lg">
+                    <i class="fas fa-cog text-green-600 mr-3"></i>
+                    <div>
+                      <div class="font-semibold text-green-800 text-sm">Personnalisation</div>
+                      <div class="text-xs text-gray-600">Adaptation au contexte spécifique</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-200">
+                <h4 class="text-lg font-semibold text-gray-800 mb-4">
+                  <i class="fas fa-lightbulb text-yellow-600 mr-2"></i>
+                  Conseils pour des Prompts Efficaces
+                </h4>
+
+                <div class="space-y-4">
+                  <div class="border-l-4 border-blue-400 pl-4">
+                    <h5 class="font-semibold text-blue-800 text-sm mb-1">Soyez Précis</h5>
+                    <p class="text-xs text-gray-600">Un prompt précis génère une réponse plus pertinente et exploitable.</p>
+                  </div>
+                  <div class="border-l-4 border-green-400 pl-4">
+                    <h5 class="font-semibold text-green-800 text-sm mb-1">Fournissez du Contexte</h5>
+                    <p class="text-xs text-gray-600">Donnez suffisamment d'informations pour que le modèle comprenne votre intention.</p>
+                  </div>
+                  <div class="border-l-4 border-purple-400 pl-4">
+                    <h5 class="font-semibold text-purple-800 text-sm mb-1">Utilisez un Langage Clair</h5>
+                    <p class="text-xs text-gray-600">Évitez le jargon inutile et les phrases ambiguës.</p>
+                  </div>
+                  <div class="border-l-4 border-orange-400 pl-4">
+                    <h5 class="font-semibold text-orange-800 text-sm mb-1">Expérimentez</h5>
+                    <p class="text-xs text-gray-600">Testez différentes formulations pour trouver ce qui fonctionne le mieux.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 3.3 Techniques avancées -->
+          <div id="jour3-techniques" class="mb-12">
+            <h3 class="serif text-2xl font-semibold text-gray-800 mb-6">Techniques Avancées avec DeepSeek</h3>
+
+            <div class="grid md:grid-cols-2 gap-8">
+              <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-200">
+                <h4 class="text-lg font-semibold text-gray-800 mb-4">
+                  <i class="fas fa-file-search text-blue-600 mr-2"></i>
+                  RAG (Génération Augmentée par Récupération)
+                </h4>
+                <p class="text-gray-700 mb-4">Permet à DeepSeek d'accéder à une base de connaissances externe (vos documents) pour générer des réponses plus précises et factuelles.</p>
+
+                <div class="space-y-2 text-sm">
+                  <div class="flex items-start">
+                    <div class="w-2 h-2 bg-blue-400 rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                    <span class="text-gray-700">Analyse de documents volumineux</span>
+                  </div>
+                  <div class="flex items-start">
+                    <div class="w-2 h-2 bg-green-400 rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                    <span class="text-gray-700">Réduction des "hallucinations"</span>
+                  </div>
+                  <div class="flex items-start">
+                    <div class="w-2 h-2 bg-purple-400 rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                    <span class="text-gray-700">Réponses basées sur vos données internes</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-200">
+                <h4 class="text-lg font-semibold text-gray-800 mb-4">
+                  <i class="fas fa-user-cog text-green-600 mr-2"></i>
+                  Custom GPTs
+                </h4>
+                <p class="text-gray-700 mb-4">Créez des versions personnalisées de DeepSeek, entraînées sur vos données internes pour des tâches spécifiques.</p>
+
+                <div class="space-y-2 text-sm">
+                  <div class="flex items-start">
+                    <div class="w-2 h-2 bg-blue-400 rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                    <span class="text-gray-700">Expertise pointue dans un domaine</span>
+                  </div>
+                  <div class="flex items-start">
+                    <div class="w-2 h-2 bg-green-400 rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                    <span class="text-gray-700">Automatisation de processus complexes</span>
+                  </div>
+                  <div class="flex items-start">
+                    <div class="w-2 h-2 bg-purple-400 rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                    <span class="text-gray-700">Connaissance approfondie du contexte organisationnel</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Points clés jour 3 -->
+          <div id="jour3-recap" class="highlight-box rounded-xl p-8">
+            <h3 class="serif text-xl font-semibold text-gray-800 mb-6">
+              <i class="fas fa-key text-blue-600 mr-3"></i>
+              Points clés à retenir du Jour 3
+            </h3>
+            <div class="grid md:grid-cols-2 gap-6">
+              <div class="space-y-3">
+                <div class="flex items-start">
+                  <div class="w-2 h-2 bg-blue-400 rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                  <span class="text-gray-700">DeepSeek est un modèle de langage optimisé pour le raisonnement et le codage, ce qui le distingue de modèles plus conversationnels comme ChatGPT. Il est particulièrement adapté aux tâches d'analyse financière complexes.</span>
+                </div>
+                <div class="flex items-start">
+                  <div class="w-2 h-2 bg-green-400 rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                  <span class="text-gray-700">La fonctionnalité DeepThink permet une analyse multi-étapes, décomposant les problèmes complexes en sous-tâches pour fournir des solutions plus structurées et approfondies.</span>
+                </div>
+                <div class="flex items-start">
+                  <div class="w-2 h-2 bg-purple-400 rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                  <span class="text-gray-700">La capacité de recherche web de DeepSeek permet d'obtenir des informations en temps réel, ce qui est crucial pour les professionnels de la finance qui doivent se tenir informés des actualités du marché.</span>
+                </div>
+              </div>
+              <div class="space-y-3">
+                <div class="flex items-start">
+                  <div class="w-2 h-2 bg-orange-400 rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                  <span class="text-gray-700">La technique RAG permet d'analyser des documents propriétaires, offrant des réponses précises et factuelles basées sur des données internes, tout en évitant les "hallucinations".</span>
+                </div>
+                <div class="flex items-start">
+                  <div class="w-2 h-2 bg-red-400 rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                  <span class="text-gray-700">La création de Custom GPTs permet de personnaliser DeepSeek pour des tâches spécifiques, en l'entraînant sur des données internes pour créer des assistants IA sur mesure. La nature open-source de DeepSeek facilite cette personnalisation.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Jour 4 -->
+      <section id="jour4" class="px-8 py-12 bg-white">
+        <div class="max-w-6xl mx-auto">
+          <div class="section-header">
+            <h2 class="serif text-3xl font-bold text-gray-800">
+              Jour 4 : Utilisation Locale des IA Génératives
+            </h2>
+            <p class="text-xl text-gray-600 mt-2">Sécurité, confidentialité et contrôle total sur vos données</p>
+          </div>
+
+          <!-- 4.1 Avantages de l'utilisation locale -->
+          <div id="jour4-avantages" class="mb-12">
+            <h3 class="serif text-2xl font-semibold text-gray-800 mb-6">Avantages de l'Utilisation Locale</h3>
+
+            <div class="grid md:grid-cols-2 gap-8">
+              <div class="bg-gradient-to-br from-blue-50 to-blue-100 rounded-xl p-8">
+                <div class="w-16 h-16 bg-blue-600 rounded-lg flex items-center justify-center mb-6">
+                  <i class="fas fa-shield-alt text-white text-2xl"></i>
+                </div>
+                <h4 class="text-xl font-semibold text-blue-800 mb-4">Confidentialité et Contrôle des Données</h4>
+                <ul class="space-y-3 text-blue-700">
+                  <li class="flex items-start">
+                    <i class="fas fa-check-circle text-blue-600 mr-3 mt-1"></i>
+                    <span>Vos données sensibles ne quittent jamais votre environnement sécurisé</span>
+                  </li>
+                  <li class="flex items-start">
+                    <i class="fas fa-check-circle text-blue-600 mr-3 mt-1"></i>
+                    <span>Conformité avec les réglementations (RGPD, CCPA)</span>
+                  </li>
+                  <li class="flex items-start">
+                    <i class="fas fa-check-circle text-blue-600 mr-3 mt-1"></i>
+                    <span>Minimisation des risques de fuite de données</span>
+                  </li>
+                  <li class="flex items-start">
+                    <i class="fas fa-check-circle text-blue-600 mr-3 mt-1"></i>
+                    <span>Contrôle total sur le traitement des données</span>
+                  </li>
+                </ul>
+              </div>
+
+              <div class="bg-gradient-to-br from-green-50 to-green-100 rounded-xl p-8">
+                <div class="w-16 h-16 bg-green-600 rounded-lg flex items-center justify-center mb-6">
+                  <i class="fas fa-cogs text-white text-2xl"></i>
+                </div>
+                <h4 class="text-xl font-semibold text-green-800 mb-4">Personnalisation et Flexibilité</h4>
+                <ul class="space-y-3 text-green-700">
+                  <li class="flex items-start">
+                    <i class="fas fa-check-circle text-green-600 mr-3 mt-1"></i>
+                    <span>Modification et affinement des modèles selon vos besoins</span>
+                  </li>
+                  <li class="flex items-start">
+                    <i class="fas fa-check-circle text-green-600 mr-3 mt-1"></i>
+                    <span>Contrôle total sur l'environnement d'exécution</span>
+                  </li>
+                  <li class="flex items-start">
+                    <i class="fas fa-check-circle text-green-600 mr-3 mt-1"></i>
+                    <span>Utilisation sans connexion Internet</span>
+                  </li>
+                  <li class="flex items-start">
+                    <i class="fas fa-check-circle text-green-600 mr-3 mt-1"></i>
+                    <span>Intégration flexible dans vos applications internes</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4.2 Outils pour l'exécution locale -->
+          <div id="jour4-outils" class="mb-12">
+            <h3 class="serif text-2xl font-semibold text-gray-800 mb-6">Outils pour l'Exécution Locale</h3>
+
+            <div class="grid md:grid-cols-2 gap-8">
+              <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-200">
+                <div class="flex items-center mb-6">
+                  <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mr-4">
+                    <i class="fas fa-desktop text-blue-600 text-xl"></i>
+                  </div>
+                  <div>
+                    <h4 class="text-lg font-semibold text-gray-800">LM Studio</h4>
+                    <p class="text-sm text-gray-600">Interface graphique conviviale</p>
+                  </div>
+                </div>
+
+                <div class="space-y-4">
+                  <div class="p-4 bg-blue-50 rounded-lg">
+                    <h5 class="font-semibold text-blue-800 text-sm mb-2">Avantages</h5>
+                    <ul class="text-xs text-gray-700 space-y-1">
+                      <li>• Interface utilisateur intuitive</li>
+                      <li>• Bibliothèque de modèles intégrée</li>
+                      <li>• Paramètres ajustables visuels</li>
+                      <li>• Parfait pour les utilisateurs non techniques</li>
+                    </ul>
+                  </div>
+                  <div class="p-4 bg-gray-50 rounded-lg">
+                    <h5 class="font-semibold text-gray-800 text-sm mb-2">Utilisation</h5>
+                    <p class="text-xs text-gray-600">Téléchargement, installation et exécution de modèles en quelques clics, avec une interface de chat intégrée.</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-200">
+                <div class="flex items-center mb-6">
+                  <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mr-4">
+                    <i class="fas fa-terminal text-green-600 text-xl"></i>
+                  </div>
+                  <div>
+                    <h4 class="text-lg font-semibold text-gray-800">Ollama</h4>
+                    <p class="text-sm text-gray-600">Outil en ligne de commande</p>
+                  </div>
+                </div>
+
+                <div class="space-y-4">
+                  <div class="p-4 bg-green-50 rounded-lg">
+                    <h5 class="font-semibold text-green-800 text-sm mb-2">Avantages</h5>
+                    <ul class="text-xs text-gray-700 space-y-1">
+                      <li>• Approche programmatique flexible</li>
+                      <li>• Contrôle granulaire sur l'exécution</li>
+                      <li>• Idéal pour l'intégration dans des scripts</li>
+                      <li>• Parfait pour les développeurs</li>
+                    </ul>
+                  </div>
+                  <div class="p-4 bg-gray-50 rounded-lg">
+                    <h5 class="font-semibold text-gray-800 text-sm mb-2">Utilisation</h5>
+                    <p class="text-xs text-gray-600">Commandes simples pour télécharger et exécuter des modèles, avec un contrôle total via le terminal.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 4.3 Applications pratiques -->
+          <div id="jour4-applications" class="mb-12">
+            <h3 class="serif text-2xl font-semibold text-gray-800 mb-6">Applications Pratiques en Local</h3>
+
+            <div class="grid md:grid-cols-3 gap-6">
+              <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-200">
+                <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
+                  <i class="fas fa-chart-bar text-blue-600 text-xl"></i>
+                </div>
+                <h4 class="font-semibold text-gray-800 mb-3">Analyse Sécurisée</h4>
+                <p class="text-sm text-gray-600 mb-3">Analyse de contrats financiers complexes et identification des risques réglementaires sans partager de données externes.</p>
+                <div class="text-xs text-blue-600 font-medium">Exemple : Département de conformité</div>
+              </div>
+
+              <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-200">
+                <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mb-4">
+                  <i class="fas fa-robot text-green-600 text-xl"></i>
+                </div>
+                <h4 class="font-semibold text-gray-800 mb-3">Agents IA Autonomes</h4>
+                <p class="text-sm text-gray-600 mb-3">Création d'agents pour automatiser la surveillance de portefeuilles, l'analyse de marché et la génération d'alertes.</p>
+                <div class="text-xs text-green-600 font-medium">Exemple : Gestion de portefeuille</div>
+              </div>
+
+              <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-200">
+                <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mb-4">
+                  <i class="fas fa-file-search text-purple-600 text-xl"></i>
+                </div>
+                <h4 class="font-semibold text-gray-800 mb-3">RAG pour Documents</h4>
+                <p class="text-sm text-gray-600 mb-3">Analyse de milliers de rapports financiers et contrats avec des questions en langage naturel, tout en local.</p>
+                <div class="text-xs text-purple-600 font-medium">Exemple : Audit et due diligence</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Points clés jour 4 -->
+          <div id="jour4-recap" class="highlight-box rounded-xl p-8">
+            <h3 class="serif text-xl font-semibold text-gray-800 mb-6">
+              <i class="fas fa-key text-blue-600 mr-3"></i>
+              Points clés à retenir du Jour 4
+            </h3>
+            <div class="grid md:grid-cols-2 gap-6">
+              <div class="space-y-3">
+                <div class="flex items-start">
+                  <div class="w-2 h-2 bg-blue-400 rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                  <span class="text-gray-700">L'utilisation locale garantit la confidentialité : En exécutant les modèles sur ses propres serveurs, une organisation peut protéger ses données sensibles et respecter les réglementations en matière de protection des données.</span>
+                </div>
+                <div class="flex items-start">
+                  <div class="w-2 h-2 bg-green-400 rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                  <span class="text-gray-700">LM Studio et Ollama sont des outils clés : Ces deux plateformes permettent d'exécuter des LLM en local, avec LM Studio offrant une interface graphique conviviale et Ollama une approche en ligne de commande plus programmatique.</span>
+                </div>
+              </div>
+              <div class="space-y-3">
+                <div class="flex items-start">
+                  <div class="w-2 h-2 bg-purple-400 rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                  <span class="text-gray-700">L'exécution locale offre une grande flexibilité : Elle permet de personnaliser les modèles, d'ajuster les paramètres et de les intégrer dans des applications internes sans contraintes de connectivité.</span>
+                </div>
+                <div class="flex items-start">
+                  <div class="w-2 h-2 bg-orange-400 rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                  <span class="text-gray-700">RAG en local est une solution puissante : La combinaison de RAG avec l'exécution locale permet d'analyser des documents propriétaires de manière sécurisée et efficace, en obtenant des réponses précises et sourcées.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Jour 5 -->
+      <section id="jour5" class="px-8 py-12">
+        <div class="max-w-6xl mx-auto">
+          <div class="section-header">
+            <h2 class="serif text-3xl font-bold text-gray-800">
+              Jour 5 : TP sur les Autres IA Populaires
+            </h2>
+            <p class="text-xl text-gray-600 mt-2">Exploration de l'écosystème de l'IA et diversité des outils</p>
+          </div>
+
+          <!-- 5.1 Écosystème de l'IA -->
+          <div id="jour5-ecosysteme" class="mb-12">
+            <h3 class="serif text-2xl font-semibold text-gray-800 mb-6">Exploration de l'Écosystème de l'IA</h3>
+
+            <div class="bg-gradient-to-r from-purple-50 to-blue-50 rounded-xl p-8 mb-8">
+              <p class="text-lg text-gray-700 mb-6">
+                L'écosystème de l'intelligence artificielle est extrêmement riche et diversifié. Chaque outil possède ses propres forces et faiblesses, et il est crucial de comprendre ces nuances pour choisir la bonne solution pour chaque problème.
+              </p>
+
+              <div class="grid md:grid-cols-3 gap-6">
+                <div class="bg-white rounded-lg p-6 shadow-sm">
+                  <h4 class="font-semibold text-gray-800 mb-3">
+                    <i class="fas fa-target text-blue-600 mr-2"></i>
+                    Objectif
+                  </h4>
+                  <p class="text-sm text-gray-700">Développer une compréhension holistique de l'écosystème pour devenir des utilisateurs avisés et polyvalents.</p>
+                </div>
+                <div class="bg-white rounded-lg p-6 shadow-sm">
+                  <h4 class="font-semibold text-gray-800 mb-3">
+                    <i class="fas fa-balance-scale text-green-600 mr-2"></i>
+                    Approche
+                  </h4>
+                  <p class="text-sm text-gray-700">Comparaison des forces et faiblesses de chaque outil pour une sélection adaptée aux besoins spécifiques.</p>
+                </div>
+                <div class="bg-white rounded-lg p-6 shadow-sm">
+                  <h4 class="font-semibold text-gray-800 mb-3">
+                    <i class="fas fa-cogs text-purple-600 mr-2"></i>
+                    Méthode
+                  </h4>
+                  <p class="text-sm text-gray-700">Tests pratiques et expérimentation pour comprendre les interfaces et les fonctionnalités clés.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5.2 Présentation d'autres outils -->
+          <div id="jour5-outils" class="mb-12">
+            <h3 class="serif text-2xl font-semibold text-gray-800 mb-6">Présentation d'Autres Outils d'IA</h3>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+              <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-200">
+                <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
+                  <i class="fab fa-google text-blue-600 text-xl"></i>
+                </div>
+                <h4 class="font-semibold text-gray-800 mb-3">Google Gemini / Bard</h4>
+                <p class="text-sm text-gray-600 mb-3">Assistant IA multimodal avec accès à la recherche Google en temps réel, idéal pour la veille économique.</p>
+                <div class="text-xs text-blue-600 font-medium">Atout : Informations ultra-fraîches</div>
+              </div>
+
+              <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-200">
+                <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mb-4">
+                  <i class="fas fa-code text-green-600 text-xl"></i>
+                </div>
+                <h4 class="font-semibold text-gray-800 mb-3">OpenAI Playground / API</h4>
+                <p class="text-sm text-gray-600 mb-3">Environnement d'expérimentation flexible avec les modèles GPT, parfait pour les développeurs.</p>
+                <div class="text-xs text-green-600 font-medium">Atout : Intégration transparente</div>
+              </div>
+
+              <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-200">
+                <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mb-4">
+                  <i class="fas fa-hugging-face text-purple-600 text-xl"></i>
+                </div>
+                <h4 class="font-semibold text-gray-800 mb-3">Hugging Face</h4>
+                <p class="text-sm text-gray-600 mb-3">Plateforme communautaire avec des milliers de modèles open-source pour le développement sur mesure.</p>
+                <div class="text-xs text-purple-600 font-medium">Atout : Vaste bibliothèque de modèles</div>
+              </div>
+
+              <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-200">
+                <div class="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center mb-4">
+                  <i class="fas fa-palette text-orange-600 text-xl"></i>
+                </div>
+                <h4 class="font-semibold text-gray-800 mb-3">Midjourney / DALL-E</h4>
+                <p class="text-sm text-gray-600 mb-3">Génération d'images à partir de texte pour le marketing et la communication visuelle.</p>
+                <div class="text-xs text-orange-600 font-medium">Atout : Créativité visuelle</div>
+              </div>
+
+              <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-200">
+                <div class="w-12 h-12 bg-red-100 rounded-lg flex items-center justify-center mb-4">
+                  <i class="fas fa-chart-bar text-red-600 text-xl"></i>
+                </div>
+                <h4 class="font-semibold text-gray-800 mb-3">Tableau / Power BI</h4>
+                <p class="text-sm text-gray-600 mb-3">Plateformes de business intelligence avec intégration IA pour l'analyse prédictive.</p>
+                <div class="text-xs text-red-600 font-medium">Atout : Visualisation et prédictions</div>
+              </div>
+
+              <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-200">
+                <div class="w-12 h-12 bg-indigo-100 rounded-lg flex items-center justify-center mb-4">
+                  <i class="fas fa-eye text-indigo-600 text-xl"></i>
+                </div>
+                <h4 class="font-semibold text-gray-800 mb-3">Autres Spécialisés</h4>
+                <p class="text-sm text-gray-600 mb-3">Outils spécialisés dans la reconnaissance d'images, l'analyse de sentiments, la traduction, etc.</p>
+                <div class="text-xs text-indigo-600 font-medium">Atout : Solutions ciblées</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- 5.3 Applications financières -->
+          <div id="jour5-applications" class="mb-12">
+            <h3 class="serif text-2xl font-semibold text-gray-800 mb-6">Applications dans le Contexte Financier</h3>
+
+            <div class="grid md:grid-cols-3 gap-6">
+              <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-200">
+                <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4">
+                  <i class="fas fa-newspaper text-blue-600 text-xl"></i>
+                </div>
+                <h4 class="font-semibold text-gray-800 mb-3">Veille Économique</h4>
+                <p class="text-sm text-gray-600 mb-3">Utilisation de Gemini ou DeepSeek pour synthétiser les actualités économiques et analyser leur impact sur les marchés.</p>
+                <div class="text-xs text-blue-600 font-medium">Gain de temps considérable</div>
+              </div>
+
+              <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-200">
+                <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center mb-4">
+                  <i class="fas fa-bullhorn text-green-600 text-xl"></i>
+                </div>
+                <h4 class="font-semibold text-gray-800 mb-3">Supports Marketing</h4>
+                <p class="text-sm text-gray-600 mb-3">Création de visuels attrayants avec Midjourney/DALL-E pour les campagnes publicitaires et les infographies.</p>
+                <div class="text-xs text-green-600 font-medium">Exploration visuelle innovante</div>
+              </div>
+
+              <div class="bg-white rounded-xl p-6 shadow-sm border border-gray-200">
+                <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mb-4">
+                  <i class="fas fa-tools text-purple-600 text-xl"></i>
+                </div>
+                <h4 class="font-semibold text-gray-800 mb-3">Solutions sur Mesure</h4>
+                <p class="text-sm text-gray-600 mb-3">Développement de solutions spécialisées avec Hugging Face et les API OpenAI pour des besoins financiers spécifiques.</p>
+                <div class="text-xs text-purple-600 font-medium">Flexibilité maximale</div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Points clés jour 5 -->
+          <div id="jour5-recap" class="highlight-box rounded-xl p-8">
+            <h3 class="serif text-xl font-semibold text-gray-800 mb-6">
+              <i class="fas fa-key text-blue-600 mr-3"></i>
+              Points clés à retenir du Jour 5
+            </h3>
+            <div class="grid md:grid-cols-2 gap-6">
+              <div class="space-y-3">
+                <div class="flex items-start">
+                  <div class="w-2 h-2 bg-blue-400 rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                  <span class="text-gray-700">L'écosystème de l'IA est extrêmement riche et diversifié, avec des outils comme Google Gemini, OpenAI Playground, Hugging Face, Midjourney, et les plateformes BI (Tableau/Power BI) offrant des capacités uniques.</span>
+                </div>
+                <div class="flex items-start">
+                  <div class="w-2 h-2 bg-green-400 rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                  <span class="text-gray-700">Chaque outil a des forces et des faiblesses qui le rendent plus ou moins adapté à une tâche spécifique. Il est essentiel de comprendre ces nuances pour choisir la bonne solution.</span>
+                </div>
+                <div class="flex items-start">
+                  <div class="w-2 h-2 bg-purple-400 rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                  <span class="text-gray-700">Google Gemini est particulièrement efficace pour la veille économique en temps réel grâce à son accès à la recherche Google.</span>
+                </div>
+              </div>
+              <div class="space-y-3">
+                <div class="flex items-start">
+                  <div class="w-2 h-2 bg-orange-400 rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                  <span class="text-gray-700">Hugging Face est une ressource inestimable pour les équipes de data science qui souhaitent développer des solutions d'IA sur mesure, en leur donnant accès à une vaste bibliothèque de modèles open-source.</span>
+                </div>
+                <div class="flex items-start">
+                  <div class="w-2 h-2 bg-red-400 rounded-full mt-2 mr-3 flex-shrink-0"></div>
+                  <span class="text-gray-700">L'objectif final est de développer l'adaptabilité et la capacité à choisir le bon outil pour la bonne tâche, en fonction des besoins spécifiques et des contraintes de sécurité et de confidentialité du secteur financier.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Conclusion -->
+      <section id="conclusion" class="px-8 py-12 bg-gradient-to-br from-blue-50 to-purple-50">
+        <div class="max-w-4xl mx-auto">
+          <div class="bg-white rounded-xl p-8 shadow-sm border border-gray-200">
+            <h2 class="serif text-3xl font-bold text-gray-800 mb-6 text-center">
+              Conclusion
+            </h2>
+
+            <div class="prose prose-lg max-w-none text-gray-700">
+              <p class="text-lg leading-relaxed mb-6">
+                Cette formation intensive a permis d'explorer en profondeur l'écosystème de l'intelligence artificielle, de ses concepts fondamentaux à ses applications pratiques les plus avancées dans le secteur financier. Les participants ont acquis une compréhension holistique de l'IA, leur permettant d'intégrer ces technologies de manière efficace, sécurisée et stratégique dans leurs flux de travail quotidiens.
+              </p>
+
+              <div class="grid md:grid-cols-2 gap-8 my-8">
+                <div class="p-6 bg-blue-50 rounded-lg">
+                  <h3 class="font-semibold text-blue-800 mb-3">
+                    <i class="fas fa-graduation-cap mr-2"></i>
+                    Acquis Fondamentaux
+                  </h3>
+                  <ul class="text-sm space-y-2">
+                    <li>• Compréhension des concepts clés de l'IA et du machine learning</li>
+                    <li>• Maîtrise des différents types d'apprentissage (supervisé/non-supervisé)</li>
+                    <li>• Importance cruciale de la qualité des données et du prétraitement</li>
+                    <li>• Distinction entre IA faible et IA forte</li>
+                  </ul>
+                </div>
+
+                <div class="p-6 bg-green-50 rounded-lg">
+                  <h3 class="font-semibold text-green-800 mb-3">
+                    <i class="fas fa-tools mr-2"></i>
+                    Outils et Applications
+                  </h3>
+                  <ul class="text-sm space-y-2">
+                    <li>• Maîtrise de DeepSeek et ses capacités avancées (DeepThink, RAG)</li>
+                    <li>• Utilisation sécurisée des IA génératives en local (LM Studio, Ollama)</li>
+                    <li>• Création de solutions personnalisées avec Custom GPTs</li>
+                    <li>• Exploration de l'écosystème d'outils IA (GPT, Claude, Llama, etc.)</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div class="p-6 bg-purple-50 rounded-lg mb-6">
+                <h3 class="font-semibold text-purple-800 mb-3">
+                  <i class="fas fa-chart-line mr-2"></i>
+                  Applications Financières Clés
+                </h3>
+                <p class="text-sm">
+                  La formation a couvert les applications les plus impactantes de l'IA dans le secteur financier, notamment la détection de fraudes, le trading algorithmique, la notation de crédit, la génération de rapports automatisés, et la création de supports marketing personnalisés.
+                </p>
+              </div>
+
+              <div class="p-6 bg-orange-50 rounded-lg">
+                <h3 class="font-semibold text-orange-800 mb-3">
+                  <i class="fas fa-shield-alt mr-2"></i>
+                  Sécurité et Éthique
+                </h3>
+                <p class="text-sm">
+                  Une attention particulière a été portée à la sécurité et à la confidentialité des données, avec l'apprentissage des techniques d'utilisation locale des modèles pour garantir le respect des réglementations financières et la protection des données sensibles.
+                </p>
+              </div>
+
+              <p class="text-lg leading-relaxed mt-8 text-center">
+                L'objectif final de cette formation est de permettre aux agents du Ministère des Finances de devenir des utilisateurs avisés et stratégiques de l'intelligence artificielle, capables de choisir et d'implémenter les outils les plus appropriés pour améliorer l'efficacité, la sécurité et la qualité de leurs services.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script>
+        // Table of Contents functionality
+        function toggleTOC() {
+            const toc = document.querySelector('.toc-fixed');
+            toc.classList.toggle('open');
+        }
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                    
+                    // Close TOC on mobile after clicking a link
+                    if (window.innerWidth < 1024) {
+                        document.querySelector('.toc-fixed').classList.remove('open');
+                    }
+                }
+            });
+        });
+
+        // Active link highlighting
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section[id]');
+            const scrollPos = window.scrollY + 100;
+
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.offsetHeight;
+                const sectionId = section.getAttribute('id');
+                const correspondingLink = document.querySelector(`a[href="#${sectionId}"]`);
+
+                if (scrollPos >= sectionTop && scrollPos < sectionTop + sectionHeight) {
+                    // Remove active class from all links
+                    document.querySelectorAll('.toc-link').forEach(link => {
+                        link.classList.remove('active');
+                    });
+                    
+                    // Add active class to current link
+                    if (correspondingLink) {
+                        correspondingLink.classList.add('active');
+                    }
+                }
+            });
+        });
+
+        // Close TOC when clicking outside on mobile
+        document.addEventListener('click', (e) => {
+            const toc = document.querySelector('.toc-fixed');
+            const menuBtn = document.querySelector('.mobile-menu-btn');
+            
+            if (window.innerWidth < 1024 && 
+                !toc.contains(e.target) && 
+                !menuBtn.contains(e.target) && 
+                toc.classList.contains('open')) {
+                toc.classList.remove('open');
+            }
+        });
+
+        // Adjust layout on window resize
+        window.addEventListener('resize', function() {
+            const toc = document.querySelector('.toc-fixed');
+            const menuBtn = document.querySelector('.mobile-menu-btn');
+            
+            if (window.innerWidth >= 1024) {
+                // Large screen: show TOC and hide menu button
+                toc.classList.remove('open');
+                toc.style.transform = '';
+            } else {
+                // Small screen: ensure TOC is hidden by default
+                toc.classList.remove('open');
+            }
+        });
+    </script>
+  </body>
+
+</html>
